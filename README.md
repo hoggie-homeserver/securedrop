@@ -27,7 +27,7 @@ Open <http://localhost:8112/>. API docs are at <http://localhost:8112/docs>.
 
 ## Prebuilt image (GHCR)
 
-GitHub Actions publishes the image to `ghcr.io/hoggie-homeserver/securedrop:latest`. Once the first build has finished, you can run it without cloning:
+GitHub Actions publishes the image to `ghcr.io/hoggie-homeserver/securedrop:latest`. You can run it without cloning:
 
 ```bash
 docker run -d --name securedrop --restart unless-stopped -p 8112:8000 -v securedrop_data:/app/data ghcr.io/hoggie-homeserver/securedrop:latest
