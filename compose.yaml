@@ -1,0 +1,20 @@
+services:
+  securedrop:
+    image: securedrop
+    build:
+      context: .
+      dockerfile: ./Dockerfile
+    ports:
+      - "8112:8000"
+    environment:
+      - DATA_DIR=/app/data
+      # Optional: set your public URL so generated links use it
+      # - PUBLIC_BASE_URL=https://drop.example.com
+    volumes:
+      - securedrop_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  securedrop_data:
+    external: ${SECUREDROP_VOLUME_EXTERNAL:-false}
+    name: ${SECUREDROP_VOLUME_NAME:-securedrop_data}

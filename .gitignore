@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+*.bak
+*.bak.*
+*.old
+*.old.*
+*.sqlite
+data/
+.DS_Store
