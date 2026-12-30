@@ -15,30 +15,28 @@ Create one-time or limited-view secrets with configurable expiry, optional passw
 - No external CSS/JS dependencies
 - Small Docker image served by Gunicorn
 
-## Quick start (Docker Compose)
+## Easy Docker install
+
+One line — clone, build, and start:
 
 ```bash
-git clone https://github.com/hoggie-homeserver/securedrop.git
-cd securedrop
-docker compose up -d --build
+git clone https://github.com/hoggie-homeserver/securedrop.git && cd securedrop && docker compose up -d --build
 ```
 
 Open <http://localhost:8112/>. API docs are at <http://localhost:8112/docs>.
 
-## One-line Docker install (prebuilt image)
+## Prebuilt image (GHCR)
+
+GitHub Actions publishes the image to `ghcr.io/hoggie-homeserver/securedrop:latest`. Once the first build has finished, you can run it without cloning:
 
 ```bash
 docker run -d --name securedrop --restart unless-stopped -p 8112:8000 -v securedrop_data:/app/data ghcr.io/hoggie-homeserver/securedrop:latest
 ```
 
-Open <http://localhost:8112/>.
-
-To update later:
+Update later:
 
 ```bash
-docker pull ghcr.io/hoggie-homeserver/securedrop:latest
-docker rm -f securedrop
-docker run -d --name securedrop --restart unless-stopped -p 8112:8000 -v securedrop_data:/app/data ghcr.io/hoggie-homeserver/securedrop:latest
+docker pull ghcr.io/hoggie-homeserver/securedrop:latest && docker rm -f securedrop && docker run -d --name securedrop --restart unless-stopped -p 8112:8000 -v securedrop_data:/app/data ghcr.io/hoggie-homeserver/securedrop:latest
 ```
 
 ## Configuration
